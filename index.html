@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>JUBAJUNA — Premium Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060a11;--panel:#111a29;--panel2:#0b1220;--panel3:#16233a;
+  --ink:#eef2f9;--muted:#a7b6ca;--faint:#7e90a9;
+  --line:rgba(148,168,196,.18);--line2:rgba(148,168,196,.30);
+  --gold:#e3b94e;--gold-bg:rgba(227,185,78,.13);
+  --teal:#3ec9b6;--teal-bg:rgba(62,201,182,.12);
+  --red:#ff8a80;--red-bg:rgba(255,138,128,.11);
+  --amber:#f2b25c;--amber-bg:rgba(242,178,92,.12);
+  --violet:#a99cff;--violet-bg:rgba(169,156,255,.13);
+  --shadow:0 22px 48px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045);
+  --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{
+  margin:0;background:
+    radial-gradient(900px 480px at 85% -120px,rgba(227,185,78,.09),transparent 60%),
+    radial-gradient(800px 520px at -10% 30%,rgba(62,201,182,.06),transparent 60%),
+    var(--bg);
+  color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font-family:inherit;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.en{font-family:"Manrope",sans-serif}
+
+/* ===== app shell: left nav / centre / right live panel ===== */
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr) 332px;gap:18px;max-width:1560px;margin:0 auto;padding:18px}
+nav.side{
+  position:sticky;top:18px;align-self:start;height:calc(100vh - 36px);overflow-y:auto;scrollbar-width:thin;
+  background:linear-gradient(180deg,#121d2f,#0c1421);border:1px solid var(--line);
+  border-radius:24px;box-shadow:var(--shadow);padding:20px 14px;display:flex;flex-direction:column;gap:4px;
+}
+.brand{padding:2px 10px 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand .mark{font-family:"Manrope";font-weight:800;letter-spacing:.18em;font-size:15px}
+.brand .mark i{font-style:normal;color:var(--gold)}
+.brand small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+nav.side a{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  font-weight:600;font-size:14.5px;color:var(--muted);transition:background .15s,color .15s,box-shadow .15s;
+}
+nav.side a:hover{background:rgba(255,255,255,.045);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 8px 22px rgba(0,0,0,.3)}
+nav.side a .n{margin-left:auto;font-family:"Manrope";font-size:11.5px;font-weight:800;background:var(--gold-bg);color:var(--gold);border-radius:99px;padding:1px 8px}
+nav.side a.active{background:var(--gold-bg);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(227,185,78,.35)}
+.brand .live-row{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12.5px;font-weight:700;color:var(--teal)}
+section[id],main[id],aside[id]{scroll-margin-top:18px}
+.portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.biz{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:15px}
+.biz h3{margin:0 0 3px;font-size:16px}
+.biz .bstage{font-size:12px;font-weight:700;color:var(--gold)}
+.biz p{margin:8px 0 0;color:var(--muted);font-size:13.5px}
+.flow-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow-node{flex:1 1 128px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.flow-node b{font-family:"Manrope";font-size:26px;display:block;line-height:1.15}
+.flow-node span{font-size:13px;color:var(--muted);font-weight:600}
+.flow-node.done-node{border-color:rgba(62,201,182,.4)}
+.flow-side{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.flow-side .pill{background:var(--panel2)}
+.queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.qcol{background:rgba(11,18,32,.55);border:1px solid var(--line);border-radius:18px;padding:12px}
+.qcol h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.qcol h3 .cnt{margin-left:auto;font-family:"Manrope";font-size:11.5px;font-weight:800;background:var(--panel3);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.qitem{background:linear-gradient(180deg,#16233a,#101827);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;font-weight:600}
+.qitem small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+.vault{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.vault .biz .bstage{color:var(--violet)}
+.chats{display:flex;flex-wrap:wrap;gap:8px}
+.chat-chip{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13.5px;font-weight:600}
+.chat-chip small{color:var(--muted);font-weight:500}
+.side-foot{margin-top:auto;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);font-size:12.5px;color:var(--muted)}
+.side-foot b{color:var(--ink);display:block;font-size:13px}
+
+main{min-width:0;display:flex;flex-direction:column;gap:18px}
+.panel{
+  background:linear-gradient(180deg,#141f31 0%,#101827 100%);
+  border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px;
+}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px;margin-bottom:16px}
+.sec-head h2{font-family:"Noto Serif Bengali",serif;font-size:24px;margin:0;line-height:1.25}
+.sec-head p{margin:3px 0 0;color:var(--muted);font-size:14px;max-width:560px}
+.tag{font-family:"Manrope";font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+
+/* topbar */
+.topbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  background:linear-gradient(145deg,#18263e,#0e1828 60%,#0b1320);
+  border:1px solid rgba(227,185,78,.24);border-radius:24px;box-shadow:var(--shadow);padding:18px 22px;
+}
+.topbar h1{font-family:"Noto Serif Bengali",serif;font-size:clamp(21px,2.6vw,29px);margin:0;line-height:1.25}
+.topbar .sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+.topbar .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(7,12,20,.45);font-size:13px;font-weight:600;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+.dot.pulse{animation:pulse 2.2s ease-in-out infinite}
+.dot.gold{background:var(--gold)} .dot.red{background:var(--red)} .dot.amber{background:var(--amber)} .dot.violet{background:var(--violet)} .dot.grey{background:var(--faint)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(62,201,182,.45)}50%{box-shadow:0 0 0 6px rgba(62,201,182,0)}}
+.notif{position:relative}
+.notif .count{font-family:"Manrope";font-weight:800;font-size:11.5px;background:var(--gold);color:#161006;border-radius:99px;padding:1px 7px}
+
+/* KPI row */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{
+  display:block;background:linear-gradient(180deg,#141f31,#101827);border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:18px;transition:box-shadow .18s,border-color .18s;
+}
+.kpi:hover{border-color:var(--line2);box-shadow:0 0 0 1px var(--line2),0 18px 40px rgba(0,0,0,.45),0 0 26px rgba(227,185,78,.08)}
+.kpi .lbl{font-size:13px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kpi .num{font-family:"Manrope";font-weight:800;font-size:38px;line-height:1.1;margin:6px 0 2px}
+.kpi .num small{font-size:17px;color:var(--muted);font-weight:700}
+.kpi .note{font-size:13px;color:var(--muted);line-height:1.45}
+.kpi .note b{color:var(--ink)}
+.kpi.warn .num{color:var(--amber)} .kpi.bad .num{color:var(--red)} .kpi.good .num{color:var(--teal)} .kpi.gold .num{color:var(--gold)}
+.stack{display:flex;height:8px;border-radius:99px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.stack i{display:block;height:100%}
+.stack .s1{background:var(--teal)} .stack .s2{background:var(--red)} .stack .s3{background:var(--faint)} .stack .s4{background:var(--amber)}
+
+/* alert + decision strip */
+.gates-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.gate-mini{
+  text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:11px 12px;min-height:44px;transition:border-color .15s,box-shadow .15s;
+}
+.gate-mini:hover{border-color:var(--line2);box-shadow:0 0 18px rgba(227,185,78,.10)}
+.gate-mini[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 10px 26px rgba(0,0,0,.35)}
+.gate-mini .gn{font-family:"Manrope";font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--faint)}
+.gate-mini .gt{font-weight:700;font-size:14px;line-height:1.3;margin-top:2px}
+.gate-mini .gs{font-size:12px;margin-top:3px;font-weight:700}
+.gs.boss{color:var(--gold)} .gs.team{color:var(--teal)} .gs.watch{color:var(--violet)}
+.gate-detail{
+  margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;
+  padding:18px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;
+}
+.gate-detail h3{margin:0 0 5px;font-size:17.5px}
+.gate-detail h4{margin:0 0 5px;font-family:"Manrope";font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.gate-detail p{margin:0;color:var(--muted);font-size:14.5px}
+.strip-lines{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.strip-line{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.strip-line b{white-space:nowrap}
+.strip-line span{color:var(--muted)}
+.decisions{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.decisions li{
+  display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;
+  background:var(--gold-bg);border:1px solid rgba(227,185,78,.28);border-radius:14px;padding:11px 14px;font-size:14.5px;
+}
+.decisions .dnum{font-family:"Manrope";font-weight:800;color:var(--gold);font-size:12.5px}
+.decisions small{color:var(--muted);margin-left:auto;text-align:right}
+
+/* project stage cards */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.proj{
+  background:linear-gradient(180deg,#141f31,#101827);border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:border-color .15s,box-shadow .15s;
+}
+.proj:hover{border-color:var(--line2);box-shadow:0 0 0 1px var(--line2),0 18px 40px rgba(0,0,0,.45),0 0 24px rgba(62,201,182,.07)}
+.proj summary{list-style:none;cursor:pointer;padding:18px;display:block}
+.proj summary::-webkit-details-marker{display:none}
+.proj .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.proj h3{margin:0;font-size:17.5px;line-height:1.3}
+.proj .stage{font-family:"Manrope";font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.status{flex:none;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.s-live{background:var(--teal-bg);color:var(--teal)}
+.s-wait{background:var(--violet-bg);color:var(--violet)}
+.s-block{background:var(--amber-bg);color:var(--amber)}
+.s-bank{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.proj .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:14px;font-size:13.5px}
+.proj .meta dt{color:var(--faint);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.proj .meta dd{margin:1px 0 0;font-weight:600}
+.proj .meta dd.blocker{color:var(--amber)}
+.proj .more{margin-top:12px;font-size:13px;font-weight:700;color:var(--gold)}
+.proj .detail{padding:0 18px 18px;color:var(--muted);font-size:14.5px}
+.proj .detail p{margin:0 0 8px}
+.proj .detail .next{border-top:1px dashed var(--line);padding-top:10px;color:var(--ink)}
+.proj .detail .next b{color:var(--gold)}
+
+/* right live panel */
+aside.live{
+  position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;
+  background:linear-gradient(180deg,#121d2f,#0c1421);border:1px solid var(--line);
+  border-radius:24px;box-shadow:var(--shadow);padding:20px;
+}
+aside.live h2{font-family:"Noto Serif Bengali",serif;font-size:20px;margin:0}
+.live-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.live-sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team{
+  text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:12px;min-height:44px;transition:border-color .15s,box-shadow .15s;
+}
+.team:hover{border-color:var(--line2);box-shadow:0 0 16px rgba(62,201,182,.10)}
+.team[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.team .tname{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;line-height:1.3}
+.team .trole{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.team-detail{margin-top:12px;background:var(--panel3);border:1px solid var(--line2);border-radius:16px;padding:16px}
+.team-detail h3{margin:0 0 2px;font-size:16.5px}
+.team-detail .role{font-size:12.5px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.team-detail p{margin:0;color:var(--muted);font-size:14px}
+.team-detail .now{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.team-detail .now b{color:var(--teal)}
+
+/* org + devices */
+.org{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.org-node{
+  flex:1 1 120px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;
+  padding:14px;text-align:center;
+}
+.org-node b{font-family:"Manrope";font-size:22px;display:block;line-height:1.15}
+.org-node span{font-size:13px;color:var(--muted)}
+.org-node.founder{border-color:rgba(227,185,78,.45);background:var(--gold-bg)}
+.org-arrow{align-self:center;color:var(--gold);font-weight:800}
+.devices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.device{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13.5px;font-weight:600}
+.device small{color:var(--muted);font-weight:500}
+
+/* below fold */
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.bar-row{margin:13px 0}
+.bar-row .lbl{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:600}
+.bar-row .lbl span:last-child{font-family:"Manrope";color:var(--muted)}
+.track{height:9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--gold);border-radius:99px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.hold-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hold-list li{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14.5px}
+.hold-list .hicon{flex:none;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:var(--red-bg);color:var(--red);font-weight:800;font-family:"Manrope";font-size:12.5px;margin-top:1px}
+.hold-list small{display:block;color:var(--muted)}
+.done-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.done-list li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.done-list .tick{flex:none;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:var(--teal-bg);color:var(--teal);font-weight:800;margin-top:1px}
+.done-list small{display:block;color:var(--muted)}
+.note{color:var(--muted);font-size:14px;margin:0 0 12px}
+
+/* final rule */
+.rule{
+  border:1px solid rgba(227,185,78,.25);border-radius:24px;padding:26px;box-shadow:var(--shadow);
+  background:linear-gradient(145deg,#16233a,#0e1828 58%,#0b1320);
+}
+.rule h2{font-family:"Noto Serif Bengali",serif;margin:4px 0 6px;font-size:clamp(22px,3vw,29px)}
+.rule .lead{color:var(--muted);margin:0 0 16px;max-width:680px}
+.rule ol{margin:0;padding-left:22px;display:grid;gap:9px;color:#e7eef9;font-size:15px}
+.rule ol b{color:var(--gold)}
+.rule-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.copy-btn{background:var(--gold);color:#161006;border:0;border-radius:12px;padding:12px 20px;font-weight:800;font-size:15px;min-height:46px}
+.copy-btn:active{transform:translateY(1px)}
+.copied{color:var(--teal);font-weight:700;font-size:14px}
+footer{color:var(--faint);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;padding:2px 6px 10px}
+
+
+/* business strip + kanban + pipeline */
+.bizstrip{display:flex;flex-wrap:wrap;gap:8px}
+.bizstrip .pill{background:linear-gradient(180deg,#141f31,#101827);box-shadow:var(--shadow)}
+.bizstrip .pill b{font-family:"Manrope"}
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(218px,1fr));gap:10px;align-items:start}
+.kcol{background:rgba(11,18,32,.55);border:1px solid var(--line);border-radius:18px;padding:12px}
+.kcol>h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.kcol>h3 .cnt{margin-left:auto;font-family:"Manrope";font-size:11.5px;font-weight:800;background:var(--panel3);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.kcol .flow{font-size:11.5px;color:var(--faint);font-weight:600;margin:-6px 0 10px}
+.task{background:linear-gradient(180deg,#16233a,#101827);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;transition:border-color .15s,box-shadow .15s}
+.task:hover{border-color:var(--line2);box-shadow:0 0 18px rgba(227,185,78,.09)}
+.task h4{margin:0 0 8px;font-size:14.5px;line-height:1.35}
+.task dl{margin:0;display:grid;gap:3px;font-size:12.5px}
+.task dl div{display:flex;gap:6px;justify-content:space-between}
+.task dt{color:var(--faint);flex:none}
+.task dd{margin:0;font-weight:600;text-align:right}
+.task .flag{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--amber)}
+.task .flag b{color:var(--ink)}
+.task.done-task h4{margin-bottom:4px}
+.task.done-task .ev{font-size:12.5px;color:var(--muted)}
+.pbar{height:6px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--teal)}
+.stale{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.stale b{white-space:nowrap}
+.stale .step{background:var(--panel3);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-weight:700;white-space:nowrap}
+.stale .step em{font-style:normal;color:var(--gold);font-family:"Manrope"}
+.pipeline{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+.pstage{background:linear-gradient(180deg,#141f31,#101827);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow)}
+.pstage .pl{font-family:"Manrope";font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);line-height:1.4;min-height:28px}
+.pstage .pc{font-family:"Manrope";font-weight:800;font-size:21px;margin:4px 0 7px}
+.pstage .pc small{color:var(--muted);font-size:13px}
+.pstage .track{margin:0}
+.pstage .fill{background:var(--teal)}
+.pstage.zero .pc{color:var(--red)}
+@media (max-width:900px){.pipeline{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:520px){.pipeline{grid-template-columns:repeat(2,1fr)}}
+
+@media (max-width:1280px){
+  .shell{grid-template-columns:196px minmax(0,1fr)}
+  aside.live{grid-column:2;position:static;max-height:none}
+}
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .gates-strip{grid-template-columns:repeat(3,1fr)}
+  .gate-detail{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .shell{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}
+  nav.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px}
+  .brand{border-bottom:0;margin:0;padding:0 8px 0 2px}
+  nav.side a{padding:8px 11px;font-size:13.5px}
+  nav.side a .n{margin-left:2px}
+  .side-foot{display:none}
+  aside.live{grid-column:auto}
+  .projects{grid-template-columns:1fr}
+  .strip-lines{grid-template-columns:1fr}
+  .panel{padding:18px}
+  .topbar{padding:16px 18px}
+}
+@media (max-width:460px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{padding:14px}.kpi .num{font-size:30px}
+  .gates-strip{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .decisions small{margin-left:0;text-align:left;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- LEFT NAV -->
+  <nav class="side" aria-label="Dashboard navigation">
+    <div class="brand">
+      <span class="mark">JUBA<i>JUNA</i></span>
+      <small>Founder Command View · Jahidul Hasan Jubair</small>
+      <span class="live-row"><span class="dot pulse"></span> Live · Snapshot ৮ ডিসেম্বর ২০২৬</span>
+    </div>
+    <a href="#overview" data-nav>Overview</a>
+    <a href="#portfolio" data-nav>Business Portfolio</a>
+    <a href="#projects" data-nav>Projects <span class="n">10</span></a>
+    <a href="#discovery" data-nav>Idea Box &amp; Discovery <span class="n">25</span></a>
+    <a href="#board" data-nav>Live Task Board</a>
+    <a href="#task-flow" data-nav>Task Flow</a>
+    <a href="#org" data-nav>Organization Tree</a>
+    <a href="#coordination" data-nav>Coordination Queue</a>
+    <a href="#decisions" data-nav>সিদ্ধান্ত · Decision Inbox <span class="n">5</span></a>
+    <a href="#devices" data-nav>Devices</a>
+    <a href="#vault" data-nav>Knowledge Vault</a>
+    <a href="#team-chats" data-nav>Team Chats</a>
+    <a href="#live-team" data-nav>Live Team</a>
+    <div class="side-foot">
+      <b>একমাত্র pending গেট: Gate 1</b>
+      বাকি পাঁচ গেটের সমাধান টিমের নিজের দায়িত্ব।
+    </div>
+  </nav>
+
+  <!-- CENTRE -->
+  <main id="overview">
+    <header class="topbar">
+      <div>
+        <h1>এক নজরে পুরো সাম্রাজ্য</h1>
+        <div class="sub">Jahidul Hasan Jubair · উত্তরা, ঢাকা · Asia/Dhaka</div>
+      </div>
+      <div class="spacer"></div>
+      <span class="pill"><span class="dot pulse"></span> Live view</span>
+      <span class="pill">Snapshot · ৮ ডিসেম্বর ২০২৬</span>
+      <a class="pill notif" href="#decisions" aria-label="বসের শীর্ষ ৫টি pending সিদ্ধান্ত">সিদ্ধান্ত <span class="count">5</span></a>
+    </header>
+
+    <!-- KPI ROW -->
+    <div class="kpis" aria-label="Task board counts — snapshot">
+      <a class="kpi good" href="#board"><div class="lbl">Running <span class="dot "></span></div><div class="num">3</div><div class="note">এখন চলমান task card</div></a>
+      <a class="kpi " href="#board"><div class="lbl">Queued / Waiting <span class="dot violet"></span></div><div class="num">3</div><div class="note">সময় বা reply-এর অপেক্ষা</div></a>
+      <a class="kpi warn" href="#board"><div class="lbl">Blocked <span class="dot amber"></span></div><div class="num">3</div><div class="note">blocker + next action card-এ</div></a>
+      <a class="kpi " href="#readiness"><div class="lbl">Scheduled jobs <span class="dot violet"></span></div><div class="num">60</div><div class="note"><b>20</b> verified · <b>2</b> failed · <b>15</b> never-run · <b>23</b> unknown</div><div class="stack" aria-hidden="true"><i class="s1" style="width:33.3%"></i><i class="s2" style="width:3.3%"></i><i class="s3" style="width:25%"></i><i class="s4" style="width:38.4%"></i></div></a>
+      <a class="kpi " href="#org"><div class="lbl">Workers <span class="dot "></span></div><div class="num">100 <small>roles</small></div><div class="note">22 team · 6 division (COTA-001)</div></a>
+      <a class="kpi good" href="#done-today"><div class="lbl">Done today <span class="dot "></span></div><div class="num">6</div><div class="note">যাচাইকৃত সম্পন্ন কাজ</div></a>
+      <a class="kpi " href="#board"><div class="lbl">Incoming <span class="dot gold"></span></div><div class="num">2</div><div class="note">আজ received — Adiba structure-এর দুই অংশ</div></a>
+      <a class="kpi gold" href="#done-today"><div class="lbl">Delivery <span class="dot gold"></span></div><div class="num">6</div><div class="note">আজ delivered / সম্পন্ন হিসেবে record</div></a>
+    </div>
+    <div class="bizstrip" aria-label="Business position">
+      <span class="pill">সক্রিয় project <b>9</b></span>
+      <span class="pill"><span class="dot amber"></span> Gate-এ আটকে project <b>7</b></span>
+      <span class="pill"><span class="dot gold"></span> Collected revenue <b>$0</b> <span style="color:var(--muted)">AI pilot, AR-12 যাচাইকৃত</span></span>
+      <span class="pill"><span class="dot red"></span> Certification <b>0/60</b> · Production Ready <b>0</b></span>
+      <a class="pill" href="#decisions">বসের শীর্ষ সিদ্ধান্ত <b>5</b></a>
+    </div>
+
+    <!-- BUSINESS PORTFOLIO -->
+    <section class="panel" id="portfolio" aria-labelledby="portfolio-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Business Portfolio</div>
+          <h2 id="portfolio-h">চলমান ব্যবসা ও ফলাফল</h2>
+          <p>কোন ব্যবসা কোন অবস্থায় — ফলাফলসহ, বাড়তি কথা ছাড়া। Collected revenue এখনো $0 (AR-12 যাচাইকৃত), certification 0/60।</p>
+        </div>
+      </div>
+      <div class="portfolio">
+        <div class="biz"><h3>NeverMiss</h3><span class="bstage">Website LIVE · pilot prep</span><p>Payment সম্পন্ন; প্রথম Retell number + KYC বসের ধাপে আটকে।</p></div>
+        <div class="biz"><h3>TrendLoom</h3><span class="bstage">Wave 1 outreach চলমান</span><p>৩ brand-এ teaser পাঠানো ও যাচাইকৃত; reply/bump check ১৫ ডিসেম্বর।</p></div>
+        <div class="biz"><h3>Mafars</h3><span class="bstage">Gig ready · publish blocked</span><p>Starter Pack তৈরি; Fiverr SEO gig-এর slot আটকে আছে।</p></div>
+        <div class="biz"><h3>Verified Lead Data</h3><span class="bstage">Internal pilot শেষ</span><p>50 record থেকে 4 accepted; pricing ও sample সিদ্ধান্ত বসের কাছে।</p></div>
+        <div class="biz"><h3>Radiant Fashion</h3><span class="bstage">Site ready · deploy gate</span><p>Showcase site ও repo তৈরি; push + preview approval বাকি।</p></div>
+        <div class="biz"><h3>White-Label Bookkeeping</h3><span class="bstage">Prep complete</span><p>Outreach শুরু হবে শুধু বসের সবুজ সংকেতে।</p></div>
+      </div>
+    </section>
+
+    <!-- ALERTS + DECISIONS STRIP -->
+    <section class="panel" id="decisions" aria-labelledby="dec-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Decision Inbox · Alerts · Six Gates</div>
+          <h2 id="dec-h">যা শুধু বসের নজর চায়</h2>
+        </div>
+      </div>
+      <div class="gates-strip" id="gateGrid" role="group" aria-label="ছয়টি গেট — বিস্তারিত দেখতে ট্যাপ করুন"></div>
+      <div class="gate-detail" id="gateDetail" aria-live="polite"></div>
+      <div class="strip-lines">
+        <div class="strip-line"><span class="dot" style="margin-top:6px"></span><div><b>অপু · Monitoring</b> <span>— কাজ pass-এ ৫ মিনিটের বেশি লাগলে জানিয়ে নিজেই solution বানাবেন; প্রতি ঘণ্টায় monitoring overview।</span></div></div>
+        <div class="strip-line"><span class="dot gold" style="margin-top:6px"></span><div><b>১০-মিনিট escalation</b> <span>— যেকোনো গেটে এর বেশি আটকালে সঙ্গে সঙ্গে বসকে জানানো হবে। নীরব অপেক্ষা নয়।</span></div></div>
+      </div>
+      <div class="stale"><b>Stale নিয়ম</b><span class="step"><em>10 min</em> progress না বদলালে owner-কে জাগানো</span><span class="org-arrow">→</span><span class="step"><em>30 min</em> Sumaiya escalation</span><span class="org-arrow">→</span><span class="step"><em>60 min</em> senior review</span><span class="org-arrow">→</span><span class="step"><em>120 min</em> বসের কাছে</span><span style="color:var(--muted)">যে task-এর last-progress clock record নেই, সেটাকে stale বলে দাবি করা হয়নি — clock UNKNOWN লেখা আছে।</span></div>
+      <ol class="decisions">
+        <li><span class="dnum">01</span> NeverMiss — প্রথম Retell number কিনে KYC শুরু <small>শুধু বসের dashboard থেকে হয়</small></li>
+        <li><span class="dnum">02</span> Mafars — Fiverr SEO gig delete করে Starter Pack publish <small>gig paused আছে, slot আটকে</small></li>
+        <li><span class="dnum">03</span> Verified Lead Data — pricing ও sample পাঠানোর সিদ্ধান্ত, PIVOT/STOP verdict <small>internal pilot শেষ: 50 → 4 accepted</small></li>
+        <li><span class="dnum">04</span> FitCheck Desk — calibration উপকরণ পাঠানো <small>৩–৫ style-এর ছবি, spec sheet, buyer fit comment</small></li>
+        <li><span class="dnum">05</span> Personal Branding — FB/IG access <small>৯ ডিসেম্বর বিকেল ৩:০০</small></li>
+      </ol>
+    </section>
+
+    <!-- TASK BOARD -->
+    <section class="panel" id="board" aria-labelledby="board-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Live Task Board · Kanban</div>
+          <h2 id="board-h">কাজ এখন কোন অবস্থায়</h2>
+          <p>Received → Running → Verification → Done; পাশে Queued, Approval-waiting আর Blocked। Maker ≠ Checker — প্রতিটি card-এ আলাদা। Counts এই board-এর card অনুযায়ী exact (৮ ডিসেম্বর snapshot)।</p>
+        </div>
+      </div>
+      <div class="kanban">
+<div class="kcol"><h3><span class="dot gold"></span>Received<span class="cnt">2</span></h3><div class="flow">incoming → running</div><article class="task"><h4>Adiba dashboard structure গ্রহণ</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P1 · senior-review</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>৮ ডিসে ১৯:১৭</dd></div><div><dt>Evidence</dt><dd>Hub thread record</dd></div></dl></article><article class="task"><h4>Adiba task-board spec গ্রহণ</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P1 · senior-review</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>৮ ডিসে ১৯:২০</dd></div><div><dt>Evidence</dt><dd>Spec record</dd></div></dl></article></div>
+<div class="kcol"><h3><span class="dot "></span>Running<span class="cnt">3</span></h3><div class="flow">received → verification</div><article class="task"><h4>Premium Dashboard restructure</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>বস (preview)</dd></div><div><dt>Priority · Gate</dt><dd>P1 · owner-decision</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>৮ ডিসে সন্ধ্যা</dd></div><div><dt>Evidence</dt><dd>এই dashboard</dd></div></dl></article><article class="task"><h4>অপু — প্রতি ঘণ্টায় monitoring overview</h4><dl><div><dt>Owner</dt><dd>অপু</dd></div><div><dt>Checker</dt><dd>Sumaiya</dd></div><div><dt>Priority · Gate</dt><dd>P1 · none</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>চলমান</dd></div><div><dt>Evidence</dt><dd>Hourly report</dd></div></dl></article><article class="task"><h4>Agent Hub routing ও watcher</h4><dl><div><dt>Owner</dt><dd>Sumaiya · Afaz</dd></div><div><dt>Checker</dt><dd>অপু</dd></div><div><dt>Priority · Gate</dt><dd>P2 · none</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>চলমান</dd></div><div><dt>Evidence</dt><dd>Hub task record</dd></div></dl></article></div>
+<div class="kcol"><h3><span class="dot violet"></span>Queued / Waiting<span class="cnt">3</span></h3><article class="task"><h4>TrendLoom reply/bump check</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>অপু</dd></div><div><dt>Priority · Gate</dt><dd>P2 · owner-decision</dd></div><div><dt>Progress</dt><dd>0%</dd></div><div><dt>শেষ progress</dt><dd>scheduled</dd></div><div><dt>Evidence</dt><dd>Send log</dd></div></dl></article><article class="task"><h4>Personal Branding FB/IG access</h4><dl><div><dt>Owner</dt><dd>বস</dd></div><div><dt>Checker</dt><dd>Sumaiya</dd></div><div><dt>Priority · Gate</dt><dd>P1 · owner-decision</dd></div><div><dt>Progress</dt><dd>0%</dd></div><div><dt>শেষ progress</dt><dd>৯ ডিসে ১৫:০০</dd></div><div><dt>Evidence</dt><dd>Schedule record</dd></div></dl></article><article class="task"><h4>TrendLoom logo Option 2 প্রয়োগ</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P2 · senior-review</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>record নেই</dd></div><div><dt>Evidence</dt><dd>Logo সিদ্ধান্ত record</dd></div></dl></article></div>
+<div class="kcol"><h3><span class="dot gold"></span>Approval-waiting<span class="cnt">4</span></h3><article class="task"><h4>NeverMiss Retell number + KYC</h4><dl><div><dt>Owner</dt><dd>বস</dd></div><div><dt>Checker</dt><dd>Sumaiya</dd></div><div><dt>Priority · Gate</dt><dd>P1 · owner-decision</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>clock UNKNOWN</dd></div><div><dt>Evidence</dt><dd>403 No valid KYC</dd></div></dl><div class="flag"><b>কারণ:</b> owner-only KYC · <b>Owner:</b> বস · <b>Clock:</b> record নেই</div></article><article class="task"><h4>Mafars gig publish</h4><dl><div><dt>Owner</dt><dd>বস / Sumaiya</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P1 · owner-decision</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>clock UNKNOWN</dd></div><div><dt>Evidence</dt><dd>Retry ব্যর্থ record</dd></div></dl><div class="flag"><b>কারণ:</b> SEO gig slot আটকে · <b>Owner:</b> বস · <b>Clock:</b> record নেই</div></article><article class="task"><h4>Verified Lead pricing / sample</h4><dl><div><dt>Owner</dt><dd>বস</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P1 · owner-decision</dd></div><div><dt>Progress</dt><dd>pilot শেষ</dd></div><div><dt>শেষ progress</dt><dd>clock UNKNOWN</dd></div><div><dt>Evidence</dt><dd>50 → 4 accepted</dd></div></dl><div class="flag"><b>কারণ:</b> pricing ও PIVOT/STOP verdict · <b>Owner:</b> বস · <b>Clock:</b> record নেই</div></article><article class="task"><h4>White-Label Bookkeeping outreach</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>বস</dd></div><div><dt>Priority · Gate</dt><dd>P2 · owner-decision</dd></div><div><dt>Progress</dt><dd>prep শেষ</dd></div><div><dt>শেষ progress</dt><dd>clock UNKNOWN</dd></div><div><dt>Evidence</dt><dd>Prep record</dd></div></dl><div class="flag"><b>কারণ:</b> সবুজ সংকেত বাকি · <b>Owner:</b> বস · <b>Clock:</b> record নেই</div></article></div>
+<div class="kcol"><h3><span class="dot amber"></span>Blocked<span class="cnt">3</span></h3><article class="task"><h4>FitCheck calibration</h4><dl><div><dt>Owner</dt><dd>বস (উপকরণ)</dd></div><div><dt>Checker</dt><dd>Sumaiya</dd></div><div><dt>Priority · Gate</dt><dd>P1 · owner-decision</dd></div><div><dt>Progress</dt><dd>kit ready</dd></div><div><dt>শেষ progress</dt><dd>record নেই</dd></div><div><dt>Evidence</dt><dd>Kit record</dd></div></dl><div class="flag"><b>Blocker:</b> ছবি/spec/fit comment আসেনি · <b>Next:</b> বস পাঠাবেন · <b>Owner:</b> বস</div></article><article class="task"><h4>VeriList accuracy</h4><dl><div><dt>Owner</dt><dd>QA team</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P1 · senior-review</dd></div><div><dt>Progress</dt><dd>10/50 accepted</dd></div><div><dt>শেষ progress</dt><dd>record নেই</dd></div><div><dt>Evidence</dt><dd>Sample result</dd></div></dl><div class="flag"><b>Blocker:</b> accuracy buyer bar-এর নিচে · <b>Next:</b> মান বাড়িয়ে re-check · <b>Owner:</b> QA</div></article><article class="task"><h4>Radiant Fashion push + preview</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>বস</dd></div><div><dt>Priority · Gate</dt><dd>P2 · owner-decision</dd></div><div><dt>Progress</dt><dd>site ready</dd></div><div><dt>শেষ progress</dt><dd>record নেই</dd></div><div><dt>Evidence</dt><dd>Site + repo record</dd></div></dl><div class="flag"><b>Blocker:</b> push/preview approval · <b>Next:</b> preview দেখানো · <b>Owner:</b> বস</div></article></div>
+<div class="kcol"><h3><span class="dot violet"></span>Verification<span class="cnt">3</span></h3><div class="flow">running → done</div><article class="task"><h4>AR-06 / AR-07 verdict</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P1 · senior-review</dd></div><div><dt>Progress</dt><dd>package জমা</dd></div><div><dt>শেষ progress</dt><dd>৮ ডিসে ১৭:৩৭ request</dd></div><div><dt>Evidence</dt><dd>AR package</dd></div></dl></article><article class="task"><h4>SKR package verdict</h4><dl><div><dt>Owner</dt><dd>Sumaiya</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P1 · senior-review</dd></div><div><dt>Progress</dt><dd>জমা হয়েছে</dd></div><div><dt>শেষ progress</dt><dd>৮ ডিসে ১৭:৪৩</dd></div><div><dt>Evidence</dt><dd>SKR package</dd></div></dl></article><article class="task"><h4>WDEU যাচাই</h4><dl><div><dt>Owner</dt><dd>WDEU team</dd></div><div><dt>Checker</dt><dd>Habib</dd></div><div><dt>Priority · Gate</dt><dd>P2 · senior-review</dd></div><div><dt>Progress</dt><dd>—</dd></div><div><dt>শেষ progress</dt><dd>record নেই</dd></div><div><dt>Evidence</dt><dd>WDEU package</dd></div></dl></article></div>
+<div class="kcol"><h3><span class="dot "></span>Done today<span class="cnt">6</span></h3><div class="flow">delivery</div><article class="task done-task"><h4>TrendLoom ৩ teaser পাঠানো</h4><div class="ev">Progress 100% · Evidence: Sent folder যাচাইকৃত</div><div class="pbar" aria-hidden="true"><i style="width:100%"></i></div></article><article class="task done-task"><h4>D-AUD-01 baseline গৃহীত</h4><div class="ev">Progress 100% · Evidence: বসের acceptance record</div><div class="pbar" aria-hidden="true"><i style="width:100%"></i></div></article><article class="task done-task"><h4>NeverMiss payment সম্পন্ন</h4><div class="ev">Progress 100% · Evidence: বস যাচাই, 402 cleared</div><div class="pbar" aria-hidden="true"><i style="width:100%"></i></div></article><article class="task done-task"><h4>Automation package Habib-কে</h4><div class="ev">Progress 100% · Evidence: ১৫ AR report, সব DRAFT</div><div class="pbar" aria-hidden="true"><i style="width:100%"></i></div></article><article class="task done-task"><h4>SKR package জমা</h4><div class="ev">Progress 100% · Evidence: ১৭:৪৩ জমা record</div><div class="pbar" aria-hidden="true"><i style="width:100%"></i></div></article><article class="task done-task"><h4>Premium Dashboard L4 live</h4><div class="ev">Progress 100% · Evidence: Live page</div><div class="pbar" aria-hidden="true"><i style="width:100%"></i></div></article></div>
+      </div>
+    </section>
+
+    <!-- TASK FLOW -->
+    <section class="panel" id="task-flow" aria-labelledby="flow-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Task Flow</div>
+          <h2 id="flow-h">কাজ যেভাবে এগোয়</h2>
+          <p>মূল প্রবাহ Received → Running → Verification → Done; পাশে তিনটি side state। সংখ্যা উপরের Task Board-এর card অনুযায়ী।</p>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-node"><b>2</b><span>Received · পাওয়া</span></div>
+        <span class="org-arrow">→</span>
+        <div class="flow-node"><b>3</b><span>Running · চলছে</span></div>
+        <span class="org-arrow">→</span>
+        <div class="flow-node"><b>3</b><span>Verification · checker যাচাই</span></div>
+        <span class="org-arrow">→</span>
+        <div class="flow-node done-node"><b>6</b><span>Done today · সম্পন্ন</span></div>
+      </div>
+      <div class="flow-side">
+        <span class="pill"><span class="dot violet"></span> Queued / Waiting <b class="en">3</b></span>
+        <span class="pill"><span class="dot gold"></span> Approval-waiting <b class="en">4</b> <span style="color:var(--muted)">কারণ + মালিক + clock card-এ</span></span>
+        <span class="pill"><span class="dot amber"></span> Blocked <b class="en">3</b> <span style="color:var(--muted)">blocker + পরের ধাপ + মালিক card-এ</span></span>
+        <span class="pill">Maker ≠ Checker — প্রতিটি card-এ আলাদা</span>
+      </div>
+    </section>
+
+    <!-- PROJECT STAGE CARDS -->
+    <section aria-labelledby="proj-h" id="projects">
+      <div class="sec-head" style="padding:0 4px">
+        <div>
+          <div class="tag">Project Stages</div>
+          <h2 id="proj-h">কোনটা কোথায় আটকে</h2>
+          <p>Card-এ ট্যাপ করলেই বিস্তারিত খুলবে — overview-তে শুধু stage, মালিক আর blocker।</p>
+        </div>
+      </div>
+      <div class="pipeline" aria-label="Project qualification pipeline — ১০টি project card অনুযায়ী"><div class="pstage"><div class="pl">1. Resources</div><div class="pc">10<small>/10</small></div><div class="track"><div class="fill" style="width:100%"></div></div></div><div class="pstage"><div class="pl">2. Transcripts / Evidence</div><div class="pc">6<small>/10</small></div><div class="track"><div class="fill" style="width:60%"></div></div></div><div class="pstage"><div class="pl">3. Analysis</div><div class="pc">9<small>/10</small></div><div class="track"><div class="fill" style="width:90%"></div></div></div><div class="pstage"><div class="pl">4. Strategy Build</div><div class="pc">7<small>/10</small></div><div class="track"><div class="fill" style="width:70%"></div></div></div><div class="pstage"><div class="pl">5. Backtest / Internal Test</div><div class="pc">2<small>/10</small></div><div class="track"><div class="fill" style="width:20%"></div></div></div><div class="pstage"><div class="pl">6. Forward / Demo</div><div class="pc">3<small>/10</small></div><div class="track"><div class="fill" style="width:30%"></div></div></div><div class="pstage zero"><div class="pl">7. Qualified</div><div class="pc">0<small>/10</small></div><div class="track"><div class="fill" style="width:0%"></div></div></div></div><p class="note">Qualification pipeline — নিচের ১০টি project card-এর stage অনুযায়ী গোনা। Qualified এখনো 0: কোনো project-ই production/revenue মানে পৌঁছায়নি।</p>
+      <div class="projects">
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>NeverMiss</h3><div class="stage">Live pilot prep</div></div><span class="status s-live">Website LIVE</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>বস (KYC ধাপ)</dd></div>
+              <div><dt>Blocker</dt><dd class="blocker">Retell KYC — number কেনা বাকি</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>W1 style-এর website live; payment method যোগ সম্পন্ন ও যাচাইকৃত (402 cleared)। প্রথম number API দিয়ে কেনা যায় না — 403 “No valid KYC”।</p>
+            <p class="next">পরের ধাপ: <b>বস Retell dashboard থেকে number কিনে KYC শুরু করবেন</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>TrendLoom</h3><div class="stage">Wave 1 outreach</div></div><span class="status s-live">চলমান</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>Sumaiya</dd></div>
+              <div><dt>Blocker</dt><dd>নেই — reply-এর অপেক্ষা</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>তিনটি brand-এ teaser পাঠানো ও Sent folder-এ যাচাইকৃত — Dôen, Damson Madder, Alex Mill। Logo Option 2 (needle-and-thread) live site-এ প্রয়োগ বাকি।</p>
+            <p class="next">পরের ধাপ: <b>১৫ ডিসেম্বর reply/bump check — bump শুধু বসের approval-এ</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>Mafars Starter Pack</h3><div class="stage">Gig ready</div></div><span class="status s-block">Blocked</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>বস / Sumaiya</dd></div>
+              <div><dt>Blocker</dt><dd class="blocker">Fiverr slot — SEO gig paused, delete হয়নি</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>Gig তৈরি; publish আটকে আছে পুরনো SEO gig-এর slot-এ। Retry ব্যর্থ হয়েছে, sign-in card expired।</p>
+            <p class="next">পরের ধাপ: <b>বসের সিদ্ধান্ত — retry, নাকি নিজে ক্লিক করে delete</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>Verified Lead Data Service</h3><div class="stage">MBIE-002 · Internal pilot done</div></div><span class="status s-block">Decision Gate</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>বস (সিদ্ধান্ত)</dd></div>
+              <div><dt>Blocker</dt><dd class="blocker">Pricing / sample সিদ্ধান্ত</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>Segment A: international outbound/lead-gen agency (USA/UK)। Internal pilot-এ 50 record থেকে 4 accepted। Verified Record $0.70–1.00, Intent-Qualified $0.90–1.20 প্রস্তাবিত।</p>
+            <p class="next">পরের ধাপ: <b>বসের pricing, sample পাঠানো ও PIVOT/STOP verdict</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>VeriList</h3><div class="stage">Sample validation</div></div><span class="status s-block">Below bar</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>QA</dd></div>
+              <div><dt>Blocker</dt><dd class="blocker">Accuracy buyer bar-এর নিচে</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>Sample-এ 50 record থেকে 10 accepted; accuracy এখনো buyer-এর মানের বারে ওঠেনি।</p>
+            <p class="next">পরের ধাপ: <b>মান বাড়িয়ে আবার যাচাই — তার আগে buyer-এর কাছে নয়</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>OneStack</h3><div class="stage">Offer v2 · Outreach round 1</div></div><span class="status s-wait">Reply-এর অপেক্ষা</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>Sumaiya</dd></div>
+              <div><dt>Blocker</dt><dd>নেই — এখনো reply আসেনি</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>Offer ও cost model v2 তৈরি; outreach round 1 পাঠানো হয়েছে, এখনো কোনো reply আসেনি।</p>
+            <p class="next">পরের ধাপ: <b>reply এলে preview — তার আগে follow-up নয়</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>White-Label Bookkeeping</h3><div class="stage">Prep complete</div></div><span class="status s-block">Green signal বাকি</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>বস (সংকেত)</dd></div>
+              <div><dt>Blocker</dt><dd class="blocker">Outreach-এর সবুজ সংকেত</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>প্রস্তুতি সম্পন্ন; বাইরে outreach শুরু হবে শুধু বসের সবুজ সংকেতে — Gate 1-এর নিয়ম অনুযায়ী।</p>
+            <p class="next">পরের ধাপ: <b>বসের হ্যাঁ/না</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>FitCheck Desk</h3><div class="stage">Kit ready</div></div><span class="status s-block">Blocked</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>বস (উপকরণ)</dd></div>
+              <div><dt>Blocker</dt><dd class="blocker">Calibration উপকরণ পাঠানো হয়নি</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>Kit তৈরি; calibration-এর জন্য দরকার ৩–৫ style-এর ছবি, spec sheet আর buyer fit comment।</p>
+            <p class="next">পরের ধাপ: <b>বস উপকরণ পাঠালেই calibration শুরু</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>Radiant Fashion</h3><div class="stage">Fashion Designing Laboratory</div></div><span class="status s-block">Deploy Gate</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>বস (approval)</dd></div>
+              <div><dt>Blocker</dt><dd class="blocker">Site push + preview approval</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>Showcase site ও GitHub repo তৈরি। No-copy rule: কোনো brand-এর design কপি নয় — শুধু নতুন ও unique। Deploy শুধু বসের approval-এ।</p>
+            <p class="next">পরের ধাপ: <b>preview দেখে বসের সিদ্ধান্ত</b></p>
+          </div>
+        </details>
+
+        <details class="proj">
+          <summary>
+            <div class="top"><div><h3>Idea Box · Fashion Box</h3><div class="stage">Opportunity bank</div></div><span class="status s-bank">23 + 2 Banked</span></div>
+            <dl class="meta">
+              <div><dt>মালিক</dt><dd>Habib (validation)</dd></div>
+              <div><dt>Blocker</dt><dd>নেই — banked অবস্থায়</dd></div>
+            </dl>
+            <div class="more">বিস্তারিত ↓</div>
+          </summary>
+          <div class="detail">
+            <p>Idea Box-এ 23টি আইডিয়া; Fashion Box-এ 2টি concept — FOB Desk ও ShadeCheck Desk। মানের বারে না উঠলে আইডিয়া বানিয়ে ভরাট করা হয় না।</p>
+            <p class="next">পরের ধাপ: <b>Habib-এর research/validation, তারপর বসের বাছাই</b></p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- IDEA BOX & OPPORTUNITY DISCOVERY -->
+    <section class="panel" id="discovery" aria-labelledby="discovery-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Idea Box &amp; Opportunity Discovery</div>
+          <h2 id="discovery-h">নতুন সুযোগের ভান্ডার</h2>
+          <p>আইডিয়া আগে Habib-এর research/validation পেরোবে, তারপর বসের বাছাই। মানের বারে না উঠলে আইডিয়া বানিয়ে ভরাট করা হয় না।</p>
+        </div>
+      </div>
+      <div class="portfolio">
+        <div class="biz"><h3>Idea Box</h3><span class="bstage">23টি আইডিয়া banked</span><p>Validation-এর অপেক্ষায় — কোনোটাই এখনো চালু project নয়।</p></div>
+        <div class="biz"><h3>Fashion Box</h3><span class="bstage">2টি concept</span><p>FOB Desk ও ShadeCheck Desk — concept পর্যায়ে।</p></div>
+        <div class="biz"><h3>Discovery নিয়ম</h3><span class="bstage">Habib validation → বসের বাছাই</span><p>No-copy rule: কোনো brand-এর design কপি নয় — শুধু নতুন ও unique।</p></div>
+      </div>
+    </section>
+
+    <!-- ORG + DEVICES -->
+    <section class="panel" id="org" aria-labelledby="org-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Organization Tree</div>
+          <h2 id="org-h">কাঠামো এক লাইনে</h2>
+        </div>
+      </div>
+      <div class="org">
+        <div class="org-node founder"><b>Boss</b><span>Founder</span></div>
+        <span class="org-arrow">→</span>
+        <div class="org-node"><b>Sumaiya</b><span>Executive coordination</span></div>
+        <span class="org-arrow">→</span>
+        <div class="org-node"><b>6</b><span>Divisions</span></div>
+        <span class="org-arrow">→</span>
+        <div class="org-node"><b>22</b><span>Teams</span></div>
+        <span class="org-arrow">→</span>
+        <div class="org-node"><b>100</b><span>Roles · COTA-001</span></div>
+      </div>
+    </section>
+
+    <!-- DEVICES -->
+    <section class="panel" id="devices" aria-labelledby="devices-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Devices</div>
+          <h2 id="devices-h">মেশিন ও সংযোগ</h2>
+          <p>শুধু বর্তমান অবস্থা — history graph নেই, performance আগে।</p>
+        </div>
+      </div>
+      <div class="devices" style="margin-top:0" aria-label="Devices">
+        <span class="device"><span class="dot"></span> Boss PC · DESKTOP-HOHD2PM <small>tunnel UP</small></span>
+        <span class="device"><span class="dot amber"></span> RAM 3.87 GB <small>upgrade সিদ্ধান্ত pending</small></span>
+        <span class="device"><span class="dot"></span> Agent Hub <small>Sumaiya · Afaz realtime যুক্ত</small></span>
+      </div>
+    </section>
+
+    <!-- COORDINATION QUEUE -->
+    <section class="panel" id="coordination" aria-labelledby="coord-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Coordination Queue</div>
+          <h2 id="coord-h">Sumaiya-র হাত দিয়ে যা যাচ্ছে</h2>
+          <p>কাজ বণ্টন, সংগ্রহ আর accountability — queued থেকে done পর্যন্ত।</p>
+        </div>
+      </div>
+      <div class="queue">
+        <div class="qcol"><h3><span class="dot violet"></span>Queued<span class="cnt">2</span></h3>
+          <div class="qitem">TrendLoom reply/bump check<small>১৫ ডিসেম্বর · bump শুধু বসের approval-এ</small></div>
+          <div class="qitem">TrendLoom logo Option 2 প্রয়োগ<small>live site-এ বসানো বাকি</small></div>
+        </div>
+        <div class="qcol"><h3><span class="dot"></span>Working<span class="cnt">3</span></h3>
+          <div class="qitem">Premium Dashboard restructure<small>checker: বস (preview)</small></div>
+          <div class="qitem">অপু — hourly monitoring overview<small>checker: Sumaiya</small></div>
+          <div class="qitem">Agent Hub routing ও watcher<small>Sumaiya · Afaz · checker: অপু</small></div>
+        </div>
+        <div class="qcol"><h3><span class="dot gold"></span>Delivered<span class="cnt">2</span></h3>
+          <div class="qitem">Automation package → Habib<small>১৫ AR report, সব DRAFT · verdict অপেক্ষায়</small></div>
+          <div class="qitem">SKR package → Habib<small>৮ ডিসে ১৭:৪৩ জমা · verdict অপেক্ষায়</small></div>
+        </div>
+        <div class="qcol"><h3><span class="dot"></span>Done<span class="cnt">3</span></h3>
+          <div class="qitem">TrendLoom ৩ teaser পাঠানো<small>Sent folder-এ যাচাইকৃত</small></div>
+          <div class="qitem">D-AUD-01 baseline গৃহীত<small>বসের acceptance record</small></div>
+          <div class="qitem">Premium Dashboard L4 live<small>live page যাচাইকৃত</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE VAULT -->
+    <section class="panel" id="vault" aria-labelledby="vault-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Knowledge Vault</div>
+          <h2 id="vault-h">জ্ঞান ও রেকর্ডের ভান্ডার</h2>
+          <p>সিদ্ধান্তের ভিত্তি যেসব রেকর্ডে — অনুমান নয়, লিখিত প্রমাণ।</p>
+        </div>
+      </div>
+      <div class="vault">
+        <div class="biz"><h3>Master Architecture v2.0 + AOCIE</h3><span class="bstage">Architecture গৃহীত</span><p>Adoption মানেই activation নয় — সব HOLD বহাল।</p></div>
+        <div class="biz"><h3>Automation Readiness Audit</h3><span class="bstage">১৫ AR report · সব DRAFT</span><p>Certification 0/60, Production Ready 0 — Habib-এর verdict অপেক্ষায়।</p></div>
+        <div class="biz"><h3>Final Six-Gate Rule</h3><span class="bstage">সব টিমে কার্যকর</span><p>নিচের Final Rule সেকশনে হুবহু লেখা, copy করে পাঠানো যায়।</p></div>
+        <div class="biz"><h3>Dashboard Structure Record</h3><span class="bstage">৮ ডিসেম্বর ২০২৬</span><p>Adiba-র কাঠামো verbatim সংরক্ষিত — এই dashboard-এর ভিত্তি।</p></div>
+      </div>
+    </section>
+
+    <!-- TEAM CHATS -->
+    <section class="panel" id="team-chats" aria-labelledby="chats-h">
+      <div class="sec-head">
+        <div>
+          <div class="tag">Team Chats</div>
+          <h2 id="chats-h">কার সঙ্গে কোথায় কথা</h2>
+          <p>একটাই comms box Sumaiya ↔ Habib + Afaz-এর জন্য; প্রতিটি project-এর নিজের chatbox-এ তার পুরো history।</p>
+        </div>
+      </div>
+      <div class="chats">
+        <span class="chat-chip"><span class="dot"></span> Sumaiya with Habib + Afaz <small>একমাত্র comms box</small></span>
+        <span class="chat-chip"><span class="dot"></span> Agent Hub <small>realtime task routing</small></span>
+        <span class="chat-chip">Mafars AI Outsourcing <small>project chatbox</small></span>
+        <span class="chat-chip">Radiant Sourcing <small>project chatbox</small></span>
+        <span class="chat-chip">Radiant Property Preservation <small>project chatbox</small></span>
+        <span class="chat-chip">ভুল থেকে শেখা (N10) <small>project chatbox</small></span>
+        <span class="chat-chip">Content Giant <small>project chatbox</small></span>
+        <span class="chat-chip">Orgeex <small>project chatbox</small></span>
+        <span class="chat-chip">Lead Research <small>project chatbox</small></span>
+        <span class="chat-chip">AI Entertainment <small>project chatbox</small></span>
+      </div>
+    </section>
+
+    <!-- BELOW FOLD: DONE TODAY + READINESS -->
+    <section class="two" aria-label="আজকের কাজ ও readiness">
+      <div class="panel" id="done-today">
+        <div class="tag">Done Today</div>
+        <h2 style="font-family:'Noto Serif Bengali',serif;font-size:22px;margin:4px 0 12px">আজ যা সম্পন্ন</h2>
+        <ul class="done-list">
+          <li><span class="tick">✓</span><span>TrendLoom Wave 1 — তিনটি teaser পাঠানো ও যাচাইকৃত<small>Dôen · Damson Madder · Alex Mill</small></span></li>
+          <li><span class="tick">✓</span><span>D-AUD-01 baseline গৃহীত<small>Habib-এর CONDITIONAL verdictসহ — বসের আনুষ্ঠানিক acceptance</small></span></li>
+          <li><span class="tick">✓</span><span>NeverMiss payment method সম্পন্ন<small>বস যাচাই করেছেন, 402 cleared</small></span></li>
+          <li><span class="tick">✓</span><span>Automation readiness package Habib-এর কাছে পাঠানো<small>15টি AR report — সব DRAFT, certification 0</small></span></li>
+          <li><span class="tick">✓</span><span>SKR package Habib-কে জমা<small>verdict-এর অপেক্ষা</small></span></li>
+          <li><span class="tick">✓</span><span>Premium Dashboard L4 look-এ live<small>এই পেজটাই তার পরের ধাপ</small></span></li>
+        </ul>
+      </div>
+      <div class="panel" id="readiness">
+        <div class="tag">Automation Readiness Audit</div>
+        <h2 style="font-family:'Noto Serif Bengali',serif;font-size:22px;margin:4px 0 6px">সত্যটা যেমন আছে</h2>
+        <p class="note">Architecture গৃহীত — কিন্তু adoption মানেই activation নয়।</p>
+        <div class="bar-row"><div class="lbl"><span>Certified module</span><span>0 / 60</span></div><div class="track"><div class="fill" style="width:0%"></div></div></div>
+        <div class="bar-row"><div class="lbl"><span>Certified layer</span><span>0 / 8</span></div><div class="track"><div class="fill" style="width:0%"></div></div></div>
+        <div class="bar-row"><div class="lbl"><span>Certified AUTO capability</span><span>0 / 15</span></div><div class="track"><div class="fill" style="width:0%"></div></div></div>
+        <div class="bar-row"><div class="lbl"><span>Acceptance test চালানো হয়েছে</span><span>0 / 39</span></div><div class="track"><div class="fill" style="width:0%"></div></div></div>
+        <div class="legend">
+          <span><i style="background:var(--amber)"></i>35 NOT RUN</span>
+          <span><i style="background:var(--red)"></i>4 BLOCKED — approval দরকার</span>
+        </div>
+        <ul class="hold-list" style="margin-top:16px">
+          <li><span class="hicon">H</span><span>Production activation<small>Habib review → Founder approval-এর আগে নয়</small></span></li>
+          <li><span class="hicon">H</span><span>নতুন খরচ — BDT 0<small>কোনো purchase/migration নয়</small></span></li>
+          <li><span class="hicon">H</span><span>Radiant 300-email · G5 expansion<small>RETAIN HOLD — blanket release নয়</small></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FINAL RULE -->
+    <section class="rule" id="final-rule" aria-labelledby="rule-h">
+      <div class="tag">Final Rule · প্রতিটি Agent Team-এর জন্য</div>
+      <h2 id="rule-h">চূড়ান্ত নিয়ম — হুবহু এই ভাষায় সব টিমকে</h2>
+      <p class="lead">নিচের লেখাটা copy করে প্রতিটি agent team-কে পাঠানো যাবে। নিয়ম বদলাবে শুধু বসের নির্দেশে।</p>
+      <ol>
+        <li><b>Gate 1 — Approval:</b> খরচ, বাইরে send/publish/deploy, bank/legal, নতুন automation চালু, HOLD ছাড়া — শুধু এখানেই কাজ বসের সিদ্ধান্তের জন্য pending থাকবে, প্রমাণসহ এক লাইনের সিদ্ধান্ত আকারে।</li>
+        <li><b>Gate 2 — Account access:</b> KYC/card/connect জাতীয় একবারের owner-only কাজের ধাপ তৈরি করে দেওয়া হবে; তারপরের সব কাজ টিমের।</li>
+        <li><b>Gate 3 — Agent response:</b> watcher, বাধ্যতামূলক acknowledgment ও প্রতিটি কাজে schedule task — response-এর দেরি টিম নিজেই সামলাবে।</li>
+        <li><b>Gate 4 — Independent QA:</b> কেউ নিজের কাজ নিজে certify করবে না। মূল Habib দেরি করলে in-house Habib agent-এর QA comments নিয়ে কাজ এগোবে; formal verdict-এর জায়গায় substitution বসকে জানিয়ে record-এ থাকবে।</li>
+        <li><b>Gate 5 — Missing information:</b> যা নেই তা UNKNOWN লিখে বাকি কাজ এগোবে; অনুমান বসানো যাবে না। শুধু বসের কাছেই আছে এমন তথ্যের জন্য একবার নির্দিষ্ট প্রশ্ন।</li>
+        <li><b>Gate 6 — Technical:</b> server/tunnel জাতীয় সমস্যা documented restart দিয়ে টিম নিজে ঠিক করবে; বসকে জানানো শুধু যখন বসের হাতে করণীয় থাকে।</li>
+        <li><b>৫-মিনিট নিয়ম (অপু):</b> কোনো agent-এর কাজ pass করতে ৫ মিনিটের বেশি লাগলে অপু Sumaiya-কে জানাবেন এবং নিজেই solution তৈরি করে ফেলবেন। এই দায়িত্ব শুধু অপুর।</li>
+        <li><b>১০-মিনিট নিয়ম:</b> যেকোনো গেটে কাজ ১০ মিনিটের বেশি আটকে থাকলে সঙ্গে সঙ্গে বসকে জানাতে হবে, যাতে বস solution দিতে পারেন।</li>
+      </ol>
+      <div class="rule-actions">
+        <button class="copy-btn" id="copyRule" type="button">Final নিয়ম Copy করুন</button>
+        <span class="copied" id="copyMsg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <footer>
+      <span>JUBAJUNA · Founder: Jahidul Hasan Jubair</span>
+      <span>Snapshot: ৮ ডিসেম্বর ২০২৬ · Asia/Dhaka</span>
+    </footer>
+  </main>
+
+  <!-- RIGHT LIVE PANEL -->
+  <aside class="live" id="live-team" aria-labelledby="live-h">
+    <div class="live-head">
+      <h2 id="live-h">Live Team</h2>
+      <span class="pill" style="padding:5px 11px"><span class="dot pulse"></span> Snapshot</span>
+    </div>
+    <p class="live-sub">কার কাছে কী আটকে — card-এ ট্যাপ করলে বিস্তারিত এই panel-এর ভেতরেই খুলবে।</p>
+    <div class="team-grid" id="teamGrid" role="group" aria-label="টিম ও agent"></div>
+    <div class="team-detail" id="teamDetail" aria-live="polite"></div>
+  </aside>
+</div>
+
+<script>
+var GATES = [
+  {n:"GATE 1", name:"Approval", gs:"শুধু এখানে pending", cls:"boss",
+   what:"খরচ, বাইরে send/publish/deploy, bank/legal, নতুন automation চালু, HOLD ছাড়া — টিম নিজে ছাড়তে পারে না।",
+   fix:"কাজ তৈরি করে প্রমাণসহ এক লাইনের সিদ্ধান্ত আকারে বসের সামনে রাখা হয়।",
+   esc:"এটাই একমাত্র গেট যেখানে কাজ বসের জন্য থামে।"},
+  {n:"GATE 2", name:"Account Access", gs:"টিম সামলায়", cls:"team",
+   what:"KYC, card, account connect — owner ছাড়া কেউ করতে পারে না।",
+   fix:"ধাপ তৈরি করে দেওয়া হয়; বস একবার করলেই গেট চিরদিনের জন্য খুলে যায়।",
+   esc:"শুধু সেই একবারের মুহূর্তে বসের হাত লাগে।"},
+  {n:"GATE 3", name:"Agent Response", gs:"টিম সামলায়", cls:"team",
+   what:"Agent offline বা reply-তে দেরি — কাজ ঝুলে থাকবে না।",
+   fix:"Watcher, বাধ্যতামূলক acknowledgment, schedule task। কাজ pass-এ ৫ মিনিটের বেশি লাগলে অপু জানিয়ে solution বানাবেন।",
+   esc:"Client-এর কাজ আটকানোর ঝুঁকি বা ১০ মিনিট পার হলে বসকে জানানো হয়।"},
+  {n:"GATE 4", name:"Independent QA", gs:"No time kill", cls:"watch",
+   what:"কেউ নিজের কাজ নিজে certify করতে পারে না — এটা মানের গেট।",
+   fix:"মূল Habib দেরি করলে in-house Habib agent-এর QA comments নিয়ে কাজ এগোয়; অপেক্ষায় বাকি কাজ থামে না।",
+   esc:"Formal verdict-এর জায়গায় clone comments হলে বসকে জানিয়ে record-এ থাকে।"},
+  {n:"GATE 5", name:"Missing Info", gs:"টিম সামলায়", cls:"team",
+   what:"তথ্য হাতে না থাকলে অনুমান বসানো যাবে না।",
+   fix:"যা নেই তা UNKNOWN লিখে বাকি কাজ এগিয়ে নেওয়া হয়।",
+   esc:"শুধু বসের কাছেই আছে এমন তথ্যের জন্য একবার নির্দিষ্ট প্রশ্ন।"},
+  {n:"GATE 6", name:"Technical", gs:"টিম সামলায়", cls:"team",
+   what:"Server বন্ধ, tunnel নেমে যাওয়া জাতীয় সমস্যা।",
+   fix:"Documented restart দিয়ে টিম নিজেই ঠিক করে।",
+   esc:"বসকে জানানো শুধু যখন বসের হাতে করণীয় থাকে — বা ১০ মিনিট পার হলে।"}
+];
+var gateGrid = document.getElementById('gateGrid');
+var gateDetail = document.getElementById('gateDetail');
+function showGate(i){
+  var g = GATES[i];
+  var btns = gateGrid.querySelectorAll('.gate-mini');
+  for (var k=0;k<btns.length;k++) btns[k].setAttribute('aria-pressed', k===i ? 'true' : 'false');
+  gateDetail.innerHTML =
+    '<div><h3>' + g.n + ' — ' + g.name + '</h3><p>' + g.what + '</p></div>' +
+    '<div><h4>সমাধান</h4><p>' + g.fix + '</p></div>' +
+    '<div><h4>বসকে কখন জানানো হয়</h4><p>' + g.esc + '</p></div>';
+}
+GATES.forEach(function(g,i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'gate-mini'; b.setAttribute('aria-pressed','false');
+  b.innerHTML = '<span class="gn">' + g.n + '</span><div class="gt">' + g.name + '</div><div class="gs ' + g.cls + '">' + g.gs + '</div>';
+  b.addEventListener('click', function(){ showGate(i); });
+  gateGrid.appendChild(b);
+});
+showGate(0);
+
+var TEAMS = [
+  {name:"Sumaiya", role:"Executive Coordination", dot:"",
+   desc:"কাজ routing, agent accountability, প্রমাণসহ ফলাফল বসের কাছে ফেরত আনা। পাঁচ গেটের সমাধান তার মালিকানায়।",
+   now:"Final নিয়ম সব agent team-কে জানানো ও dashboard restructure"},
+  {name:"Habib", role:"Independent QA · Second Brain", dot:"violet",
+   desc:"Research, validation, planning আর independent QA। নিজের কাজ নিজে certify করা যাবে না — এই গেট তার হাতে।",
+   now:"Verdict অপেক্ষায়: AR-06/07, SKR, WDEU"},
+  {name:"Afaz", role:"Technical Implementation", dot:"",
+   desc:"সিস্টেম বাস্তবায়ন, runtime ও technical delivery। Agent Hub-এ Sumaiya-র সঙ্গে realtime কাজ।",
+   now:"Implementation ও runtime দায়িত্বে"},
+  {name:"অপু", role:"Monitoring Agent", dot:"",
+   desc:"কাজ pass-এ ৫ মিনিটের বেশি লাগলেই Sumaiya-কে জানানো ও solution তৈরি — এই দায়িত্ব শুধু অপুর। Monitoring test-এ ৯৬/১০০।",
+   now:"প্রতি ঘণ্টায় monitoring overview report"},
+  {name:"M01", role:"Research", dot:"grey",
+   desc:"Research team — তথ্য সংগ্রহ ও যাচাই।",
+   now:"Final নিয়ম জানানো হয়েছে"},
+  {name:"M03", role:"Market Intel", dot:"grey",
+   desc:"Market intelligence — বাজার ও প্রতিযোগীর নজরদারি।",
+   now:"Final নিয়ম জানানো হয়েছে"},
+  {name:"M11", role:"Learning", dot:"grey",
+   desc:"Learning team — skill ও জ্ঞান উন্নয়ন।",
+   now:"Final নিয়ম জানানো হয়েছে"},
+  {name:"M13", role:"Governance / QA", dot:"violet",
+   desc:"Governance ও QA — নিয়ম মানা হচ্ছে কি না তার নজরদারি।",
+   now:"Final নিয়ম জানানো হয়েছে"},
+  {name:"Audit Team", role:"Baseline Audit", dot:"amber",
+   desc:"18 system, 12 finding — D-AUD-01 baseline Habib-এর CONDITIONAL verdictসহ বস গ্রহণ করেছেন।",
+   now:"ছয়জন auditor এখনো NOT TESTED"},
+  {name:"Advisory Board", role:"7 PASS seats active", dot:"",
+   desc:"উপদেষ্টা বোর্ড — 7টি PASS seat সক্রিয়। Canonical approval channel সিদ্ধান্ত বাকি।",
+   now:"Approval channel সিদ্ধান্তের অপেক্ষা"}
+];
+var teamGrid = document.getElementById('teamGrid');
+var teamDetail = document.getElementById('teamDetail');
+function showTeam(i){
+  var t = TEAMS[i];
+  var btns = teamGrid.querySelectorAll('.team');
+  for (var k=0;k<btns.length;k++) btns[k].setAttribute('aria-pressed', k===i ? 'true' : 'false');
+  teamDetail.innerHTML =
+    '<h3>' + t.name + '</h3><div class="role">' + t.role + '</div><p>' + t.desc + '</p>' +
+    '<div class="now">এখন: <b>' + t.now + '</b></div>';
+}
+TEAMS.forEach(function(t,i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'team'; b.setAttribute('aria-pressed','false');
+  b.innerHTML = '<span class="tname"><span class="dot ' + t.dot + '"></span>' + t.name + '</span>' +
+    '<span class="trole">' + t.role + '</span>';
+  b.addEventListener('click', function(){ showTeam(i); });
+  teamGrid.appendChild(b);
+});
+showTeam(1);
+
+var RULE_TEXT = [
+"JUBAJUNA — Final Six-Gate Execution Rule (বসের নির্দেশ, ৮ ডিসেম্বর ২০২৬)",
+"",
+"Gate 1 — Approval: খরচ, বাইরে send/publish/deploy, bank/legal, নতুন automation চালু, HOLD ছাড়া — শুধু এখানেই কাজ বসের সিদ্ধান্তের জন্য pending থাকবে, প্রমাণসহ এক লাইনের সিদ্ধান্ত আকারে।",
+"Gate 2 — Account access: KYC/card/connect জাতীয় একবারের owner-only কাজের ধাপ তৈরি করে দেওয়া হবে; তারপরের সব কাজ টিমের।",
+"Gate 3 — Agent response: watcher, বাধ্যতামূলক acknowledgment ও প্রতিটি কাজে schedule task — response-এর দেরি টিম নিজেই সামলাবে।",
+"Gate 4 — Independent QA: কেউ নিজের কাজ নিজে certify করবে না। মূল Habib দেরি করলে in-house Habib agent-এর QA comments নিয়ে কাজ এগোবে; formal verdict-এর জায়গায় substitution বসকে জানিয়ে record-এ থাকবে।",
+"Gate 5 — Missing information: যা নেই তা UNKNOWN লিখে বাকি কাজ এগোবে; অনুমান বসানো যাবে না। শুধু বসের কাছেই আছে এমন তথ্যের জন্য একবার নির্দিষ্ট প্রশ্ন।",
+"Gate 6 — Technical: server/tunnel জাতীয় সমস্যা documented restart দিয়ে টিম নিজে ঠিক করবে; বসকে জানানো শুধু যখন বসের হাতে করণীয় থাকে।",
+"",
+"৫-মিনিট নিয়ম (অপু): কোনো agent-এর কাজ pass করতে ৫ মিনিটের বেশি লাগলে অপু Sumaiya-কে জানাবেন এবং নিজেই solution তৈরি করে ফেলবেন। এই দায়িত্ব শুধু অপুর।",
+"১০-মিনিট নিয়ম: যেকোনো গেটে কাজ ১০ মিনিটের বেশি আটকে থাকলে সঙ্গে সঙ্গে বসকে জানাতে হবে, যাতে বস solution দিতে পারেন।"
+].join("\n");
+
+var navLinks = document.querySelectorAll('nav.side a[data-nav]');
+function setActive(id){
+  navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+}
+navLinks.forEach(function(a){
+  a.addEventListener('click', function(){ setActive(a.getAttribute('href').slice(1)); });
+});
+if ('IntersectionObserver' in window) {
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); });
+  }, {rootMargin: '-30% 0px -60% 0px'});
+  navLinks.forEach(function(a){
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el && el.id !== 'overview') spy.observe(el);
+  });
+}
+setActive('overview');
+
+document.getElementById('copyRule').addEventListener('click', function(){
+  var msg = document.getElementById('copyMsg');
+  function done(){ msg.textContent = 'Copy হয়েছে — এখন যেকোনো টিমকে পাঠানো যাবে।'; }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = RULE_TEXT; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch(e){ msg.textContent = 'Copy হয়নি — লেখাটা select করে copy করুন।'; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(RULE_TEXT).then(done, fallback);
+  } else { fallback(); }
+});
+</script>
+</body>
+</html>
